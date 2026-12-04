@@ -778,7 +778,8 @@ async function submitScore(s){const g=G,args={p_play_id:PLAY_ID,p_score:s,p_serv
     const d=r.board;$('#lb').innerHTML=lbRows(d.top.slice(0,5),d.me);
   }catch(e){
     if(e.code==='network'){$('#reward').innerHTML=`<div class="fun" style="font-size:22px">成绩还没送出</div><p class="sub">${NETMSG}</p><button class="btn" id="retrySub">再送一次</button>`;$('#retrySub').onclick=()=>{$('#reward').innerHTML='<div class="fun" style="font-size:22px">成绩提交中…</div>';submitScore(s)}}
-    else $('#reward').innerHTML=`<div class="fun" style="font-size:22px">成绩没有记录到</div><p class="sub">这局的成绩系统收不到（${esc(e.code||'')}），请找服务员帮忙。</p>`}
+    else $('#reward').innerHTML=`<div class="fun" style="font-size:22px">成绩没有记录到</div><p class="sub">这局的成绩系统收不到（${esc(e.code||'')}），请找服务员帮忙。</p>`;
+    rpc('game_leaderboard',{p_phone:player.phone}).then(d=>{$('#lb').innerHTML=lbRows(d.top.slice(0,5),d.me)}).catch(()=>{$('#lb').innerHTML=`<li><span class="rk">!</span><span>${NETMSG}</span><b></b></li>`})}
 }
 const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 function redeemModal(code,done){const m=$('#modal');m.hidden=false;
